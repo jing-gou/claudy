@@ -1,0 +1,6 @@
+<article class="lead">
+  <time class="lead__date" datetime="<%= date_xml(post.date) %>"><%= date(post.date, 'YYYY.MM.DD') %></time>
+  <h2 class="lead__title">
+    <a href="<%= url_for(post.path) %>"><%= post.title %></a>
+  </h2>
+</article>

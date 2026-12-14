@@ -1,0 +1,34 @@
+<%
+var image = folio_hero_image(post);
+var href = url_for(post.path);
+var rowClass = image ? ' home-row--image' : ' home-row--warm';
+var excerpt = image ? '' : folio_excerpt(post, 220);
+var dateFormat = typeof format === 'string' ? format : 'YYYY.MM.DD';
+%>
+<article class="home-row<%= rowClass %>" data-home-row>
+  <a class="home-row__main" href="<%= href %>">
+    <span class="home-row__stage">
+      <span class="home-row__media" aria-hidden="true">
+        <% if (image) { %>
+        <img class="home-row__image"
+             data-home-preview
+             data-src="<%= url_for(image) %>"
+             alt=""
+             loading="lazy"
+             decoding="async">
+        <span class="home-row__scrim"></span>
+        <% } %>
+      </span>
+
+      <span class="home-row__heading">
+        <time class="home-row__date" datetime="<%= date_xml(post.date) %>"><%= date(post.date, dateFormat) %></time>
+        <span class="home-row__title"><%= post.title %><time class="home-row__hero-date" datetime="<%= date_xml(post.date) %>" aria-hidden="true"><%= date(post.date, dateFormat) %></time></span>
+        <span class="home-row__arrow" aria-hidden="true"><%- folio_icon('arrow-right', 15) %></span>
+      </span>
+    </span>
+
+    <% if (excerpt) { %>
+    <span class="home-row__excerpt" aria-hidden="true"><%= excerpt %></span>
+    <% } %>
+  </a>
+</article>

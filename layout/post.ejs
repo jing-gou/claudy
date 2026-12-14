@@ -1,0 +1,80 @@
+<%
+var tocHtml = '';
+var hasToc = false;
+if (theme.post.toc !== false) {
+  tocHtml = toc(page.content, { list_number: false, min_depth: 2, max_depth: theme.post.toc_depth || 3, class: 'toc' });
+  hasToc = !!(tocHtml && tocHtml.indexOf('<li') !== -1);
+}
+var tags = folio_to_array(page.tags);
+var heroImage = folio_hero_image(page);
+var readingTime = folio_reading_time(page);
+var wordCount = folio_word_count(page);
+var readingLabel = __('post.reading_time', readingTime);
+var wordsLabel = __('post.word_count', wordCount);
+%>
+
+<div class="reading-progress" aria-hidden="true"><span data-progress-bar></span></div>
+
+<article class="post" data-article>
+  <header class="post-hero<%= heroImage ? '' : ' post-hero--text' %>" data-post-hero data-hero-tone="<%= heroImage ? 'dark' : 'light' %>">
+    <% if (heroImage) { %>
+    <img class="post-hero__image" src="<%= url_for(heroImage) %>" alt="" loading="eager" fetchpriority="high">
+    <% } %>
+
+    <div class="post-hero__overlay">
+      <div class="post-hero__heading">
+        <h1 class="post-hero__title"><%= page.title %></h1>
+        <time class="post-hero__date" datetime="<%= date_xml(page.date) %>"><%= date(page.date, 'YYYY.MM.DD') %></time>
+      </div>
+
+      <div class="post-hero__stats">
+        <span class="post-hero__stat" title="<%= readingLabel %>">
+          <%- folio_icon('clock', 15) %><span class="sr-only"><%= readingLabel %></span><span aria-hidden="true"><%= readingTime %></span>
+        </span>
+        <span class="post-hero__stat" title="<%= wordsLabel %>">
+          <%- folio_icon('file-text', 15) %><span class="sr-only"><%= wordsLabel %></span><span aria-hidden="true"><%= wordCount %></span>
+        </span>
+      </div>
+    </div>
+  </header>
+
+  <% if (hasToc) { %>
+  <div class="post__intro">
+    <details class="toc-inline">
+      <summary><%= __('post.toc') %><%- folio_icon('chevron-down', 15) %></summary>
+      <div class="toc-inline__body"><%- tocHtml %><span class="toc__indicator" data-toc-indicator aria-hidden="true"></span></div>
+    </details>
+  </div>
+  <% } %>
+
+  <div class="post__layout">
+    <div class="post__content prose">
+      <%- page.content %>
+    </div>
+
+    <% if (hasToc) { %>
+    <aside class="post__toc" aria-label="<%= __('post.toc') %>">
+      <p class="toc__label"><%= __('post.toc') %></p>
+      <%- tocHtml %>
+      <span class="toc__indicator" data-toc-indicator aria-hidden="true"></span>
+    </aside>
+    <% } %>
+  </div>
+
+  <% if (tags.length || theme.post.prev_next !== false) { %>
+  <footer class="post__foot">
+    <% if (tags.length) { %>
+    <div class="post__tags" aria-label="<%= __('post.tags') %>">
+      <% tags.forEach(function(tag, index) { %>
+        <% if (index) { %><span class="sep" aria-hidden="true">·</span><% } %>
+        <a href="<%= url_for(tag.path) %>">#<%= tag.name %></a>
+      <% }); %>
+    </div>
+    <% } %>
+
+    <% if (theme.post.prev_next !== false) { %>
+      <%- partial('_partials/post-nav') %>
+    <% } %>
+  </footer>
+  <% } %>
+</article>

@@ -1,0 +1,30 @@
+<%
+var links = folio_page_links(page, config.pagination_dir);
+if (links.length) {
+%>
+<nav class="pagination" aria-label="<%= __('pagination.label') %>">
+  <% if (page.prev_link) { %>
+  <a class="page-arrow" href="<%= url_for(page.prev_link) %>" rel="prev" aria-label="<%= __('pagination.prev') %>">
+    <%- folio_icon('arrow-left', 17) %>
+  </a>
+  <% } %>
+
+  <div class="pagination__pages">
+    <% links.forEach(function(link) { %>
+      <% if (link.ellipsis) { %>
+        <span class="page-btn is-ellipsis" aria-hidden="true">…</span>
+      <% } else if (link.current) { %>
+        <span class="page-btn is-current" aria-current="page"><%= link.num %></span>
+      <% } else { %>
+        <a class="page-btn" href="<%= url_for(link.url) %>"><%= link.num %></a>
+      <% } %>
+    <% }); %>
+  </div>
+
+  <% if (page.next_link) { %>
+  <a class="page-arrow" href="<%= url_for(page.next_link) %>" rel="next" aria-label="<%= __('pagination.next') %>">
+    <%- folio_icon('arrow-right', 17) %>
+  </a>
+  <% } %>
+</nav>
+<% } %>

@@ -1,0 +1,22 @@
+<%
+var prev = page.prev;
+var next = page.next;
+var single = !!prev !== !!next;
+%>
+<% if (prev || next) { %>
+<nav class="post-nav<%= single ? ' post-nav--single' : '' %>" aria-label="<%= __('post.nav') %>">
+  <% if (prev) { %>
+  <a class="post-nav__item" href="<%= url_for(prev.path) %>">
+    <%- folio_icon('arrow-left', 15) %>
+    <span class="post-nav__title"><%= prev.title %></span>
+  </a>
+  <% } %>
+
+  <% if (next) { %>
+  <a class="post-nav__item post-nav__item--next" href="<%= url_for(next.path) %>">
+    <span class="post-nav__title"><%= next.title %></span>
+    <%- folio_icon('arrow-right', 15) %>
+  </a>
+  <% } %>
+</nav>
+<% } %>

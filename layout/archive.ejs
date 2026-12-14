@@ -1,0 +1,26 @@
+<%
+var posts = page.posts || site.posts;
+var groups = folio_group_posts_by_year(posts);
+%>
+<article class="archive-page">
+  <header class="page-head container">
+    <h1 class="page-head__title"><%= __('archive.title') %></h1>
+  </header>
+
+  <div class="container archive">
+    <% if (!groups.length) { %>
+    <div class="empty-state"><p><%= __('archive.empty') %></p></div>
+    <% } else { %>
+      <% groups.forEach(function(group) { %>
+      <section class="archive__group" id="year-<%= group.year %>">
+        <h2 class="archive__year"><%= group.year %></h2>
+        <div class="archive__list">
+          <% group.posts.forEach(function(post) { %>
+            <%- partial('_partials/home-row', { post: post, format: 'MM.DD' }) %>
+          <% }); %>
+        </div>
+      </section>
+      <% }); %>
+    <% } %>
+  </div>
+</article>

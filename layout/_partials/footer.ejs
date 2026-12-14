@@ -1,0 +1,27 @@
+<%
+var currentYear = new Date().getFullYear();
+var since = theme.footer.since || currentYear;
+var yearLabel = since < currentYear ? since + '–' + currentYear : String(currentYear);
+var copyright = theme.footer.copyright || ('© ' + yearLabel + ' ' + (config.author || config.title));
+var socials = theme.socials || [];
+var hasIcp = theme.footer.icp && theme.footer.icp.enable && theme.footer.icp.text;
+%>
+<footer class="site-footer">
+  <div class="container footer__inner">
+    <p class="footer__copy"><%= copyright %></p>
+    <div class="footer__links">
+      <% socials.forEach(function(item, index) { %>
+        <% if (index) { %><span class="sep" aria-hidden="true">·</span><% } %>
+        <a href="<%= url_for(item.url) %>" target="_blank" rel="noopener noreferrer"><%- folio_icon(item.icon || 'link', 13) %><span><%= item.name %></span></a>
+      <% }); %>
+      <% if (hasIcp) { %>
+        <% if (socials.length) { %><span class="sep" aria-hidden="true">·</span><% } %>
+        <% if (theme.footer.icp.link) { %>
+          <a href="<%= theme.footer.icp.link %>" target="_blank" rel="noopener noreferrer"><span><%= theme.footer.icp.text %></span></a>
+        <% } else { %>
+          <span><%= theme.footer.icp.text %></span>
+        <% } %>
+      <% } %>
+    </div>
+  </div>
+</footer>

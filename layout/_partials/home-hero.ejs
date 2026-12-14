@@ -1,0 +1,24 @@
+<%
+var title = theme.home.title || config.subtitle || theme.brand.title || config.title;
+var highlight = theme.home.title_highlight || '';
+var highlightIndex = highlight ? title.indexOf(highlight) : -1;
+var heroImage = typeof image === 'string' ? image : '';
+var heroSize = imageSize && imageSize.width > 0 && imageSize.height > 0 ? imageSize : null;
+var hasLead = typeof withLead !== 'undefined' && withLead;
+%>
+<section class="home-hero<%= heroImage ? ' home-hero--image' : ' container' %><%= hasLead ? ' home-hero--with-lead' : '' %>">
+  <% if (heroImage) { %>
+  <span class="home-hero__media" aria-hidden="true">
+    <img class="home-hero__image"
+         src="<%= url_for(heroImage) %>"
+         <% if (heroSize) { %>width="<%= heroSize.width %>" height="<%= heroSize.height %>"<% } %>
+         alt=""
+         loading="eager"
+         fetchpriority="high">
+    <span class="home-hero__scrim"></span>
+  </span>
+  <% } %>
+  <div class="home-hero__inner<%= heroImage ? ' container' : '' %>">
+    <h1 class="home-hero__title"><% if (highlightIndex !== -1) { %><%= title.slice(0, highlightIndex) %><span class="home-hero__accent"><%= highlight %></span><%= title.slice(highlightIndex + highlight.length) %><% } else { %><%= title %><% } %></h1>
+  </div>
+</section>

@@ -1,0 +1,14 @@
+<%
+var config404 = theme.page404 || {};
+%>
+<section class="notfound container">
+  <h1 class="notfound__title">
+    <span class="notfound__code"><%= config404.title || '404' %></span>
+    <span class="notfound__dot" aria-hidden="true"></span>
+  </h1>
+  <p class="notfound__text"><%= config404.text || __('notfound.title') %></p>
+  <a class="btn btn--primary" href="<%= url_for('/') %>">
+    <%- folio_icon('arrow-left', 16) %>
+    <%= config404.button || __('notfound.button') %>
+  </a>
+</section>

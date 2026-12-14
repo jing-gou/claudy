@@ -1,0 +1,28 @@
+<%
+var name = theme.about.name || config.author || config.title;
+var socials = theme.socials || [];
+%>
+<article class="about">
+  <header class="about__head container">
+    <div class="about__profile">
+      <% if (theme.about.avatar) { %>
+      <img class="about__avatar" src="<%= url_for(theme.about.avatar) %>" alt="<%= name %>" width="88" height="88">
+      <% } %>
+      <div class="about__identity">
+        <h1 class="about__name"><%= name %></h1>
+        <% if (socials.length) { %>
+        <div class="about__links text-links">
+          <% socials.forEach(function(item, index) { %>
+            <% if (index) { %><span class="sep" aria-hidden="true">·</span><% } %>
+            <a href="<%= url_for(item.url) %>" target="_blank" rel="noopener noreferrer"><%- folio_icon(item.icon || 'link', 15) %><span><%= item.name %></span></a>
+          <% }); %>
+        </div>
+        <% } %>
+      </div>
+    </div>
+  </header>
+
+  <div class="prose about__content">
+    <%- page.content %>
+  </div>
+</article>

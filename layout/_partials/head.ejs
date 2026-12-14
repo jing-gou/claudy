@@ -1,0 +1,123 @@
+<%
+var siteTitle = theme.brand.title || config.title || 'Folio';
+var isPost = is_post();
+var pageTitle = page.title;
+if (!pageTitle && typeof is_tag === 'function' && is_tag() && page.tag) pageTitle = '#' + page.tag;
+var metaTitle;
+if (is_home()) {
+  metaTitle = siteTitle;
+  if ((page.current || 1) > 1) metaTitle = __('home.page_title', page.current) + ' · ' + siteTitle;
+} else if (pageTitle) {
+  metaTitle = pageTitle + ' · ' + siteTitle;
+} else {
+  metaTitle = siteTitle;
+}
+var description = page.description;
+if (!description && isPost) description = folio_excerpt(page, 160);
+if (!description) description = config.description || '';
+description = String(description).replace(/<[^>]*>/g, '').replace(/\s+/g, ' ').trim().slice(0, 200);
+
+var keywordList = [];
+if (Array.isArray(page.keywords)) keywordList = page.keywords;
+else if (page.keywords) keywordList = String(page.keywords).split(',');
+else if (page.tags) keywordList = folio_to_array(page.tags).map(function(tag) { return tag.name; });
+else if (Array.isArray(config.keywords)) keywordList = config.keywords;
+else if (config.keywords) keywordList = String(config.keywords).split(',');
+var keywords = keywordList.map(function(item) { return String(item).trim(); }).filter(Boolean).join(',');
+
+var canonicalPath = (is_home() ? '/' : (page.path || '/')).replace(/index\.html$/, '');
+var canonical = full_url_for(canonicalPath);
+var ogImagePath = folio_og_image(page);
+var ogImage = ogImagePath ? full_url_for(ogImagePath) : '';
+var published = page.date ? date_xml(page.date) : '';
+var modified = page.updated ? date_xml(page.updated) : published;
+var lang = (config.language || 'zh-CN').replace('_', '-');
+
+var jsonLd = isPost ? {
+  '@context': 'https://schema.org',
+  '@type': 'BlogPosting',
+  headline: page.title || '',
+  description: description,
+  datePublished: published,
+  dateModified: modified,
+  author: { '@type': 'Person', name: config.author || siteTitle },
+  publisher: { '@type': 'Organization', name: siteTitle },
+  mainEntityOfPage: canonical,
+  url: canonical,
+  image: ogImage || undefined,
+  keywords: keywords || undefined,
+  inLanguage: lang
+} : {
+  '@context': 'https://schema.org',
+  '@type': 'WebSite',
+  name: siteTitle,
+  url: full_url_for('/'),
+  description: description,
+  inLanguage: lang
+};
+%>
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=5">
+  <meta name="color-scheme" content="light dark">
+  <meta name="theme-color" content="#FAF9F5" media="(prefers-color-scheme: light)">
+  <meta name="theme-color" content="#262624" media="(prefers-color-scheme: dark)">
+  <meta name="author" content="<%= config.author || siteTitle %>">
+  <title><%= metaTitle %></title>
+  <% if (description) { %>
+  <meta name="description" content="<%= description %>">
+  <% } %>
+  <% if (keywords) { %>
+  <meta name="keywords" content="<%= keywords %>">
+  <% } %>
+  <link rel="canonical" href="<%= canonical %>">
+  <link rel="icon" href="<%= url_for('/img/favicon.svg') %>" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="<%= url_for('/img/favicon.svg') %>">
+
+  <meta property="og:site_name" content="<%= siteTitle %>">
+  <meta property="og:title" content="<%= pageTitle || siteTitle %>">
+  <meta property="og:description" content="<%= description %>">
+  <meta property="og:type" content="<%= isPost ? 'article' : 'website' %>">
+  <meta property="og:url" content="<%= canonical %>">
+  <meta property="og:locale" content="<%= lang === 'zh-CN' ? 'zh_CN' : lang %>">
+  <% if (ogImage) { %>
+  <meta property="og:image" content="<%= ogImage %>">
+  <% } %>
+  <% if (isPost) { %>
+  <meta property="article:published_time" content="<%= published %>">
+  <meta property="article:modified_time" content="<%= modified %>">
+  <% if (page.tags) { folio_to_array(page.tags).forEach(function(tag) { %>
+  <meta property="article:tag" content="<%= tag.name %>">
+  <% }); } %>
+  <% } %>
+  <meta name="twitter:card" content="<%= ogImage ? 'summary_large_image' : 'summary' %>">
+  <meta name="twitter:title" content="<%= pageTitle || siteTitle %>">
+  <meta name="twitter:description" content="<%= description %>">
+  <% if (ogImage) { %>
+  <meta name="twitter:image" content="<%= ogImage %>">
+  <% } %>
+
+  <script type="application/ld+json"><%- JSON.stringify(jsonLd).replace(/</g, '\\u003c') %></script>
+
+  <link rel="preload" href="<%= url_for('/fonts/source-serif-4-latin-wght-normal.woff2') %>" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="<%= url_for('/fonts/folio-serif-sc.woff2') %>" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="<%= url_for('/css/main.css') %>?v=<%= theme.version || '1.0.0' %>">
+  <% if (is_home() || is_post()) { %>
+  <style>@view-transition { navigation: auto; }</style>
+  <% } %>
+
+  <script>
+    (function () {
+      try {
+        var stored = localStorage.getItem('folio-theme');
+        var fallback = '<%= theme.scheme || "auto" %>';
+        var resolved = stored === 'light' || stored === 'dark'
+          ? stored
+          : (fallback === 'light' || fallback === 'dark'
+            ? fallback
+            : (window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light'));
+        document.documentElement.setAttribute('data-theme', resolved);
+      } catch (error) {}
+    })();
+  </script>
+</head>

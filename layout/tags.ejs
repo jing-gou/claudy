@@ -1,0 +1,21 @@
+<%
+var tags = page.tags || [];
+%>
+<article class="tags-page">
+  <header class="page-head container">
+    <h1 class="page-head__title"><%= __('tags.title') %></h1>
+  </header>
+
+  <div class="container">
+    <% if (!tags.length) { %>
+    <div class="empty-state"><p><%= __('tags.empty') %></p></div>
+    <% } else { %>
+    <div class="tag-list">
+      <% tags.forEach(function(tag, index) { %>
+        <% if (index) { %><span class="sep" aria-hidden="true">·</span><% } %>
+        <a href="<%= url_for(tag.path) %>"><%= tag.name %></a>
+      <% }); %>
+    </div>
+    <% } %>
+  </div>
+</article>

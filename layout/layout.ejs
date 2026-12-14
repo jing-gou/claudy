@@ -1,0 +1,36 @@
+<%
+var bodyClass = [
+  'site',
+  is_home() ? 'page-home' : '',
+  is_post() ? 'page-post' : '',
+  is_archive() ? 'page-archive' : '',
+  page.layout ? 'layout-' + page.layout : ''
+].filter(Boolean).join(' ');
+%>
+<!DOCTYPE html>
+<html lang="<%= config.language || 'zh-CN' %>" data-theme="auto">
+<%- partial('_partials/head') %>
+<body
+  class="<%= bodyClass %>"
+  data-page="<%= page.layout || (is_home() ? 'home' : '') %>"
+  data-search-url="<%= theme.search && theme.search.enable ? url_for(theme.search.path) : '' %>"
+  data-search-empty="<%= __('search.empty') %>"
+  data-search-error="<%= __('search.error') %>"
+  data-image-inset="<%= theme.post.image_inset || 'auto' %>"
+  data-copy-label="<%= __('code.copy') %>"
+  data-copied-label="<%= __('code.copied') %>"
+  data-theme-light-label="<%= __('theme.light') %>"
+  data-theme-dark-label="<%= __('theme.dark') %>"
+>
+  <a class="skip-link" href="#main"><%= __('a11y.skip') %></a>
+  <%- partial('_partials/header') %>
+  <main id="main" class="site-main">
+    <%- body %>
+  </main>
+  <%- partial('_partials/footer') %>
+  <% if (theme.search && theme.search.enable) { %>
+    <%- partial('_partials/search-dialog') %>
+  <% } %>
+  <%- partial('_partials/scripts') %>
+</body>
+</html>

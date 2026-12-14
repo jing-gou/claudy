@@ -1,0 +1,62 @@
+a11y:
+  skip: "Skip to content"
+
+menu:
+  title: "Navigation"
+  open: "Open menu"
+  close: "Close menu"
+  home: "Home"
+  archive: "Archive"
+  categories: "Categories"
+  tags: "Tags"
+  about: "About"
+
+theme:
+  toggle: "Toggle color scheme"
+  light: "Switch to light mode"
+  dark: "Switch to dark mode"
+
+search:
+  open: "Search posts"
+  title: "Search"
+  placeholder: "Search posts and tags…"
+  empty: "No matching posts"
+  error: "Could not load the search index. Please try again."
+  close: "Close search"
+
+home:
+  posts_heading: "Posts"
+  page_title: "Page %s"
+  empty: "No posts yet"
+
+post:
+  toc: "Contents"
+  tags: "Tags"
+  nav: "Post navigation"
+  reading_time: "%s min read"
+  word_count: "%s words"
+
+archive:
+  title: "Archive"
+  empty: "Nothing archived yet"
+
+categories:
+  title: "Categories"
+  empty: "No categories yet"
+
+tags:
+  title: "Tags"
+  empty: "No tags yet"
+
+pagination:
+  label: "Pagination"
+  prev: "Previous"
+  next: "Next"
+
+notfound:
+  title: "404"
+  button: "Back home"
+
+code:
+  copy: "Copy"
+  copied: "Copied"

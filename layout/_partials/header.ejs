@@ -1,0 +1,35 @@
+<header class="site-header" id="site-header">
+  <div class="container header__inner">
+    <a class="brand" href="<%= url_for('/') %>" aria-label="<%= theme.brand.title || config.title %>">
+      <span class="brand__text"><%= theme.brand.title || config.title %></span>
+      <span class="brand__dot" aria-hidden="true"></span>
+    </a>
+
+    <nav class="nav" aria-label="<%= __('menu.title') %>">
+      <% (theme.menu || []).forEach(function(item) { var active = item.key === 'home' ? is_home() : folio_nav_active(item); %>
+        <a class="nav__link <%= active ? 'is-active' : '' %>"
+           href="<%= url_for(item.url) %>"
+           <% if (active) { %>aria-current="page"<% } %>>
+          <span><%= item.label || __('menu.' + item.key) %></span>
+          <span class="nav__dot" aria-hidden="true"></span>
+        </a>
+      <% }); %>
+    </nav>
+
+    <div class="header__actions">
+      <% if (theme.search && theme.search.enable) { %>
+      <button class="icon-btn search-trigger" type="button" data-search-open aria-label="<%= __('search.open') %>" title="<%= __('search.open') %>">
+        <%- folio_icon('search', 19) %>
+      </button>
+      <% } %>
+      <button class="icon-btn theme-toggle" type="button" data-theme-toggle aria-label="<%= __('theme.toggle') %>" title="<%= __('theme.toggle') %>">
+        <span class="theme-toggle__icon theme-toggle__icon--sun"><%- folio_icon('sun', 18) %></span>
+        <span class="theme-toggle__icon theme-toggle__icon--moon"><%- folio_icon('moon', 18) %></span>
+      </button>
+      <button class="icon-btn menu-toggle" type="button" data-menu-toggle aria-controls="mobile-menu" aria-expanded="false" aria-label="<%= __('menu.open') %>" title="<%= __('menu.open') %>">
+        <%- folio_icon('menu', 20) %>
+      </button>
+    </div>
+  </div>
+</header>
+<%- partial('_partials/mobile-menu') %>

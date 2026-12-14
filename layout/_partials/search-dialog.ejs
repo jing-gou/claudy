@@ -1,0 +1,44 @@
+<%
+var recentPosts = site.posts.sort('-date').limit(4).toArray();
+var topTags = folio_top_tags(6);
+%>
+<dialog class="search-dialog" id="search-dialog" aria-labelledby="search-title">
+  <div class="search-panel">
+    <div class="search-panel__top">
+      <h2 class="sr-only" id="search-title"><%= __('search.title') %></h2>
+      <span class="search-panel__icon" aria-hidden="true"><%- folio_icon('search', 19) %></span>
+      <input class="search-input"
+             type="search"
+             data-search-input
+             placeholder="<%= theme.search.placeholder || __('search.placeholder') %>"
+             autocomplete="off"
+             spellcheck="false"
+             aria-label="<%= __('search.title') %>">
+      <button class="icon-btn search-close" type="button" data-search-close aria-label="<%= __('search.close') %>" title="<%= __('search.close') %>">
+        <%- folio_icon('close', 18) %>
+      </button>
+    </div>
+
+    <div class="search-panel__body">
+      <div class="search-initial" data-search-initial>
+        <% if (recentPosts.length) { %>
+        <div class="search-recent">
+          <% recentPosts.forEach(function(post) { %>
+            <a class="search-recent__item" href="<%= url_for(post.path) %>"><span><%= post.title %></span></a>
+          <% }); %>
+        </div>
+        <% } %>
+        <% if (topTags.length) { %>
+        <div class="search-tags text-links">
+          <% topTags.forEach(function(tag, index) { %>
+            <% if (index) { %><span class="sep" aria-hidden="true">·</span><% } %>
+            <a href="<%= url_for(tag.path) %>"><span><%= tag.name %></span></a>
+          <% }); %>
+        </div>
+        <% } %>
+      </div>
+
+      <div class="search-results" data-search-results aria-live="polite" hidden></div>
+    </div>
+  </div>
+</dialog>

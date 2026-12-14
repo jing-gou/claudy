@@ -1,0 +1,66 @@
+#---------------------------
+# Theme Folio
+# Quiet paper-like editorial theme.
+#---------------------------
+
+version: 1.10.0
+
+# auto | light | dark
+scheme: auto
+
+brand:
+  title: "Folio"
+
+menu:
+  - { key: "home", label: "首页", url: "/" }
+  - { key: "archive", label: "归档", url: "/archives/" }
+  - { key: "categories", label: "分类", url: "/categories/" }
+  - { key: "tags", label: "标签", url: "/tags/" }
+  - { key: "about", label: "关于", url: "/about/" }
+
+home:
+  title: ""
+  title_highlight: ""
+
+post:
+  toc: true
+  toc_depth: 3
+  prev_next: true
+  # auto | always | off
+  image_inset: auto
+  gallery: true
+
+about:
+  name: ""
+  avatar: ""
+
+socials: []
+
+archive:
+  enable: true
+
+categories:
+  enable: true
+
+tags:
+  enable: true
+
+search:
+  enable: true
+  path: /search.json
+  placeholder: "搜索文章、标签…"
+  content_length: 6000
+
+footer:
+  since: 2026
+  copyright: ""
+  icp:
+    enable: false
+    text: ""
+    link: ""
+
+page404:
+  enable: true
+  title: "404"
+  text: "这一页被撕掉了。"
+  button: "回到首页"

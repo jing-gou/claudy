@@ -1,0 +1,43 @@
+<%
+var isFirst = (page.current || 1) === 1;
+var posts = folio_to_array(page.posts);
+var featured = isFirst ? site.posts.sort('-date').first() : null;
+var list = featured ? posts.filter(function(post) { return post.path !== featured.path; }) : posts;
+%>
+
+<% if (isFirst) { %>
+  <%- partial('_partials/home-hero', { image: featured ? folio_hero_image(featured) : '', imageSize: featured ? folio_image_dimensions(featured) : null, withLead: !!featured }) %>
+  <% if (featured) { %>
+  <div class="home-lead-band">
+    <section class="home-lead container">
+      <%- partial('_partials/lead-post', { post: featured }) %>
+    </section>
+  </div>
+  <% } %>
+<% } else { %>
+  <header class="page-head container">
+    <h1 class="page-head__title"><%= __('home.page_title', page.current) %></h1>
+  </header>
+<% } %>
+
+<div class="container home-list">
+  <% if (isFirst && list.length) { %>
+  <div class="section-head">
+    <h2 class="section-head__title"><%= __('home.posts_heading') %></h2>
+  </div>
+  <% } %>
+
+  <% if (!list.length && !featured) { %>
+  <div class="empty-state">
+    <p><%= __('home.empty') %></p>
+  </div>
+  <% } else if (list.length) { %>
+  <div class="post-list">
+    <% list.forEach(function(post) { %>
+      <%- partial('_partials/home-row', { post: post }) %>
+    <% }); %>
+  </div>
+  <% } %>
+</div>
+
+<%- partial('_partials/pagination') %>

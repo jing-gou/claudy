@@ -1,0 +1,12 @@
+<button class="to-top" type="button" data-to-top aria-label="回到顶部" title="回到顶部">
+  <%- folio_icon('arrow-up', 18) %>
+</button>
+
+<dialog class="lightbox" id="lightbox" aria-label="图片预览">
+  <button class="icon-btn lightbox__close" type="button" data-lightbox-close aria-label="关闭预览">
+    <%- folio_icon('close', 20) %>
+  </button>
+  <img data-lightbox-image alt="">
+</dialog>
+
+<script src="<%= url_for('/js/main.js') %>?v=<%= theme.version || '1.0.0' %>" defer></script>

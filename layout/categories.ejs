@@ -1,0 +1,21 @@
+<%
+var categories = page.categories || [];
+%>
+<article class="categories-page">
+  <header class="page-head container">
+    <h1 class="page-head__title"><%= __('categories.title') %></h1>
+  </header>
+
+  <div class="container category-list">
+    <% if (!categories.length) { %>
+    <div class="empty-state"><p><%= __('categories.empty') %></p></div>
+    <% } else { %>
+      <% categories.forEach(function(category) { %>
+      <a class="category-row" href="<%= url_for(category.path) %>">
+        <span><%= category.name %></span>
+        <%- folio_icon('arrow-right', 18) %>
+      </a>
+      <% }); %>
+    <% } %>
+  </div>
+</article>

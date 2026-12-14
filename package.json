@@ -1,0 +1,17 @@
+{
+  "name": "hexo-theme-folio",
+  "version": "1.10.0",
+  "description": "A quiet, paper-like Hexo theme with warm neutrals, serif headlines and a terracotta accent.",
+  "private": true,
+  "license": "MIT",
+  "keywords": [
+    "hexo",
+    "theme",
+    "folio",
+    "serif",
+    "editorial"
+  ],
+  "engines": {
+    "node": ">=18"
+  }
+}
