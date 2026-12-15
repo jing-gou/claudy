@@ -66,6 +66,7 @@ Claudy 像一本安静的个人刊物：暖象牙纸、近黑墨字、陶土橙�
 | Code | JetBrains Mono | 13.5px | 400 | 1.65 |
 
 - Latin fonts are self-hosted variable WOFF2. Chinese uses the self-hosted `Claudy Serif SC` subset (Noto Serif SC, 3500 common chars + current site characters), with the system Songti / Noto Serif CJK stack only as fallback for rare missing glyphs. UI labels use CJK sans by design.
+- 行内代码中的中文回退到 `Claudy Serif SC`，拉丁代码保留 `JetBrains Mono`；关于页的标签整枚使用衬线字体栈。代码块仍为 `JetBrains Mono`。
 - Headings use `text-wrap: balance`; paragraphs use `text-wrap: pretty`.
 - Article measure is 760px, about 68ch.
 - 标题字重 500，文章内 h2/h3 600，不用 700。

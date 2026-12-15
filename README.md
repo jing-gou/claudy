@@ -192,9 +192,9 @@ banner_img: banner.jpeg   # 文章头图，最新文章会同时用作首页大�
 字体全部自托管：
 
 - `Source Serif 4`（Latin，可变字重）：标题与正文衬线
-- `Claudy Serif SC`（中文，Noto Serif SC 可变字重子集）：标题与正文字体
+- `Claudy Serif SC`（中文，Noto Serif SC 可变字重子集）：标题、正文与关于页标签
 - `Inter`（Latin，可变字重）：UI、导航、元信息
-- `JetBrains Mono`（Latin，可变字重）：代码
+- `JetBrains Mono`（Latin，可变字重）：代码块与行内代码中的拉丁字符
 
 `Claudy Serif SC` 覆盖 3500 常用汉字、当前站内全部汉字和常用标点，不再依赖 iPad 是否安装宋体；中文 UI 仍按设计使用 `PingFang SC → Microsoft YaHei → Noto Sans CJK SC` 无衬线字体。字体为 Noto Serif SC 子集（SIL Open Font License 1.1），许可文件在 `source/fonts/`；常用字表来源见 `tools/data/README.md`。
 

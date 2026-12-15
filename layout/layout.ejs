@@ -4,7 +4,8 @@ var bodyClass = [
   is_home() ? 'page-home' : '',
   is_post() ? 'page-post' : '',
   is_archive() ? 'page-archive' : '',
-  page.layout ? 'layout-' + page.layout : ''
+  page.layout ? 'layout-' + page.layout : '',
+  page.isCalendar ? 'layout-calendar' : ''
 ].filter(Boolean).join(' ');
 %>
 <!DOCTYPE html>
@@ -12,7 +13,7 @@ var bodyClass = [
 <%- partial('_partials/head') %>
 <body
   class="<%= bodyClass %>"
-  data-page="<%= page.layout || (is_home() ? 'home' : '') %>"
+  data-page="<%= page.isCalendar ? 'calendar' : (page.layout || (is_home() ? 'home' : '')) %>"
   data-search-url="<%= theme.search && theme.search.enable ? url_for(theme.search.path) : '' %>"
   data-search-empty="<%= __('search.empty') %>"
   data-search-error="<%= __('search.error') %>"

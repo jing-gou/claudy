@@ -67,6 +67,9 @@ var jsonLd = isPost ? {
   <% if (description) { %>
   <meta name="description" content="<%= description %>">
   <% } %>
+  <% if (page.isCalendar) { %>
+  <meta name="robots" content="noindex, nofollow">
+  <% } %>
   <% if (keywords) { %>
   <meta name="keywords" content="<%= keywords %>">
   <% } %>
@@ -102,6 +105,9 @@ var jsonLd = isPost ? {
   <link rel="preload" href="<%= url_for('/fonts/source-serif-4-latin-wght-normal.woff2') %>" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="<%= url_for('/fonts/claudy-serif-sc.woff2') %>" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="<%= url_for('/css/main.css') %>?v=<%= theme.version || '1.0.0' %>">
+  <% if (page.isCalendar) { %>
+  <link rel="stylesheet" href="<%= url_for('/css/calendar.css') %>?v=1">
+  <% } %>
   <% if (is_home() || is_post()) { %>
   <style>@view-transition { navigation: auto; }</style>
   <% } %>
