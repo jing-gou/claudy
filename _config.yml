@@ -3,7 +3,7 @@
 # Quiet paper-like editorial theme.
 #---------------------------
 
-version: 1.11.0
+version: 1.11.1
 
 # auto | light | dark
 scheme: auto

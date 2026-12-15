@@ -1276,6 +1276,12 @@ a.page-btn:hover {
   background: none;
 }
 
+.post-hero--text[data-hero-tone="light"] .post-hero__overlay,
+.post-hero--text[data-hero-tone="dark"] .post-hero__overlay {
+  color: inherit;
+  background: none;
+}
+
 .post-hero__heading {
   display: flex;
   flex: 1;
