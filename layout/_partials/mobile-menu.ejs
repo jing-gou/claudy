@@ -6,12 +6,12 @@
         <span class="brand__dot" aria-hidden="true"></span>
       </span>
       <button class="icon-btn" type="button" data-menu-close aria-label="<%= __('menu.close') %>" title="<%= __('menu.close') %>">
-        <%- folio_icon('close', 20) %>
+        <%- claudy_icon('close', 20) %>
       </button>
     </div>
 
     <nav class="drawer__nav" aria-label="<%= __('menu.title') %>">
-      <% (theme.menu || []).forEach(function(item) { var active = item.key === 'home' ? is_home() : folio_nav_active(item); %>
+      <% (theme.menu || []).forEach(function(item) { var active = item.key === 'home' ? is_home() : claudy_nav_active(item); %>
         <a class="drawer__link <%= active ? 'is-active' : '' %>"
            href="<%= url_for(item.url) %>"
            <% if (active) { %>aria-current="page"<% } %>>
@@ -25,7 +25,7 @@
     <div class="drawer__foot text-links">
       <% theme.socials.forEach(function(item, index) { %>
         <% if (index) { %><span class="sep" aria-hidden="true">·</span><% } %>
-        <a href="<%= url_for(item.url) %>" target="_blank" rel="noopener noreferrer"><%- folio_icon(item.icon || 'link', 15) %><span><%= item.name %></span></a>
+        <a href="<%= url_for(item.url) %>" target="_blank" rel="noopener noreferrer"><%- claudy_icon(item.icon || 'link', 15) %><span><%= item.name %></span></a>
       <% }); %>
     </div>
     <% } %>

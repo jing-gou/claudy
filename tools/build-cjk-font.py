@@ -1,13 +1,13 @@
 #!/usr/bin/env python3
 """
-Build the self-hosted CJK serif subset used by Folio.
+Build the self-hosted CJK serif subset used by Claudy.
 
 It collects all CJK characters currently used by the generated site plus the
 3500 common Chinese characters, then subsets Noto Serif SC (variable) to WOFF2.
 
 Usage:
-    python themes/folio/tools/build-cjk-font.py
-    python themes/folio/tools/build-cjk-font.py --font /path/to/NotoSerifSC-VF.ttf
+    python themes/claudy/tools/build-cjk-font.py
+    python themes/claudy/tools/build-cjk-font.py --font /path/to/NotoSerifSC-VF.ttf
 
 Requires: fonttools, brotli.
 """
@@ -22,7 +22,7 @@ ROOT = Path(__file__).resolve().parents[3]
 THEME = Path(__file__).resolve().parents[1]
 DEFAULT_FONT = Path(r"C:\Windows\Fonts\NotoSerifSC-VF.ttf")
 COMMON_CHARS = Path(__file__).with_name("data") / "common-3500.txt"
-OUTPUT = THEME / "source" / "fonts" / "folio-serif-sc.woff2"
+OUTPUT = THEME / "source" / "fonts" / "claudy-serif-sc.woff2"
 
 EXTRA_PUNCTUATION = "，。！？；：、“”‘’（）《》〈〉【】〔〕…—～·「」『』￥％＃＠＆＊＋－＝／＼｜＜＞"
 
@@ -50,7 +50,7 @@ def collect_characters() -> set[str]:
         for path in base.glob(pattern):
             chars.update(read_text(path))
 
-    for path in [ROOT / "_config.yml", ROOT / "_config.folio.yml", THEME / "_config.yml"]:
+    for path in [ROOT / "_config.yml", ROOT / "_config.claudy.yml", THEME / "_config.yml"]:
         chars.update(read_text(path))
 
     return {

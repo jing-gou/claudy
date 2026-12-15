@@ -7,7 +7,7 @@
 
   /* ---------- Theme ---------- */
 
-  var THEME_KEY = 'folio-theme';
+  var THEME_KEY = 'claudy-theme';
   var themeToggle = document.querySelector('[data-theme-toggle]');
   var systemTheme = window.matchMedia('(prefers-color-scheme: dark)');
 
@@ -849,10 +849,10 @@
   var galleries = Array.prototype.slice.call(document.querySelectorAll('.image-gallery'));
 
   function layoutGallery(gallery) {
-    if (!gallery.__folioFigures) {
-      gallery.__folioFigures = Array.prototype.slice.call(gallery.querySelectorAll('.image-gallery__figure'));
-      if (!gallery.__folioFigures.length) {
-        gallery.__folioFigures = Array.prototype.slice.call(gallery.querySelectorAll('img')).map(function (image) {
+    if (!gallery.__claudyFigures) {
+      gallery.__claudyFigures = Array.prototype.slice.call(gallery.querySelectorAll('.image-gallery__figure'));
+      if (!gallery.__claudyFigures.length) {
+        gallery.__claudyFigures = Array.prototype.slice.call(gallery.querySelectorAll('img')).map(function (image) {
           var figure = document.createElement('figure');
           figure.className = 'image-gallery__figure';
           image.parentNode.insertBefore(figure, image);
@@ -861,7 +861,7 @@
         });
       }
     }
-    var figures = gallery.__folioFigures;
+    var figures = gallery.__claudyFigures;
     if (!figures.length) return;
 
     var width = gallery.clientWidth;

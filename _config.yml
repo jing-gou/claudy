@@ -1,15 +1,15 @@
 #---------------------------
-# Theme Folio
+# Theme Claudy
 # Quiet paper-like editorial theme.
 #---------------------------
 
-version: 1.10.0
+version: 1.11.0
 
 # auto | light | dark
 scheme: auto
 
 brand:
-  title: "Folio"
+  title: "Claudy"
 
 menu:
   - { key: "home", label: "首页", url: "/" }

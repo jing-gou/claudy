@@ -4,5 +4,5 @@ var dateFormat = typeof format === 'string' ? format : 'YYYY.MM.DD';
 <a class="post-row" href="<%= url_for(post.path) %>">
   <time datetime="<%= date_xml(post.date) %>"><%= date(post.date, dateFormat) %></time>
   <span class="post-row__title"><%= post.title %></span>
-  <span class="post-row__arrow" aria-hidden="true"><%- folio_icon('arrow-right', 15) %></span>
+  <span class="post-row__arrow" aria-hidden="true"><%- claudy_icon('arrow-right', 15) %></span>
 </a>

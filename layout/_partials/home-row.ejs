@@ -1,8 +1,8 @@
 <%
-var image = folio_hero_image(post);
+var image = claudy_hero_image(post);
 var href = url_for(post.path);
 var rowClass = image ? ' home-row--image' : ' home-row--warm';
-var excerpt = image ? '' : folio_excerpt(post, 220);
+var excerpt = image ? '' : claudy_excerpt(post, 220);
 var dateFormat = typeof format === 'string' ? format : 'YYYY.MM.DD';
 %>
 <article class="home-row<%= rowClass %>" data-home-row>
@@ -23,7 +23,7 @@ var dateFormat = typeof format === 'string' ? format : 'YYYY.MM.DD';
       <span class="home-row__heading">
         <time class="home-row__date" datetime="<%= date_xml(post.date) %>"><%= date(post.date, dateFormat) %></time>
         <span class="home-row__title"><%= post.title %><time class="home-row__hero-date" datetime="<%= date_xml(post.date) %>" aria-hidden="true"><%= date(post.date, dateFormat) %></time></span>
-        <span class="home-row__arrow" aria-hidden="true"><%- folio_icon('arrow-right', 15) %></span>
+        <span class="home-row__arrow" aria-hidden="true"><%- claudy_icon('arrow-right', 15) %></span>
       </span>
     </span>
 

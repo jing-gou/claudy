@@ -1,8 +1,8 @@
-# Folio
+# Claudy
 
 一套为中文个人博客写的 Hexo 主题。暖纸底色、墨色文字、陶土色小方点、衬线标题，以及细线分隔的安静排版。
 
-Folio 复用 Claude 公开品牌参考里的**色板与衬线排版方向**，但不使用 Claude 的火花标志、字标、商标文案或 Anthropic 专有字体。主题标记是 `SugarPub` 衬线字标加一个陶土小方点。
+Claudy 复用 Claude 公开品牌参考里的**色板与衬线排版方向**，但不使用 Claude 的火花标志、字标、商标文案或 Anthropic 专有字体。主题标记是 `Claudy` 衬线字标加一个陶土小方点。
 
 ## 环境
 
@@ -13,17 +13,17 @@ Folio 复用 Claude 公开品牌参考里的**色板与衬线排版方向**，�
 
 ## 启用
 
-在站点根目录的 `_config.yml` 中把主题切换为 `folio`：
+在站点根目录的 `_config.yml` 中把主题切换为 `claudy`：
 
 ```yaml
-theme: folio
+theme: claudy
 ```
 
-站点个性化配置放在根目录的 `_config.folio.yml`，它会覆盖 `themes/folio/_config.yml` 的默认值。
+站点个性化配置放在根目录的 `_config.claudy.yml`，它会覆盖 `themes/claudy/_config.yml` 的默认值。
 
 ```yaml
 brand:
-  title: "SugarPub"
+  title: "Claudy"
 
 menu:
   - { key: "home", label: "首页", url: "/" }
@@ -43,7 +43,7 @@ post:
   gallery: true
 
 about:
-  name: "Sugar"
+  name: "Author"
   avatar: "/img/avatar.jpg"
 
 socials:
@@ -192,17 +192,17 @@ banner_img: banner.jpeg   # 文章头图，最新文章会同时用作首页大�
 字体全部自托管：
 
 - `Source Serif 4`（Latin，可变字重）：标题与正文衬线
-- `Folio Serif SC`（中文，Noto Serif SC 可变字重子集）：标题与正文字体
+- `Claudy Serif SC`（中文，Noto Serif SC 可变字重子集）：标题与正文字体
 - `Inter`（Latin，可变字重）：UI、导航、元信息
 - `JetBrains Mono`（Latin，可变字重）：代码
 
-`Folio Serif SC` 覆盖 3500 常用汉字、当前站内全部汉字和常用标点，不再依赖 iPad 是否安装宋体；中文 UI 仍按设计使用 `PingFang SC → Microsoft YaHei → Noto Sans CJK SC` 无衬线字体。字体为 Noto Serif SC 子集（SIL Open Font License 1.1），许可文件在 `source/fonts/`；常用字表来源见 `tools/data/README.md`。
+`Claudy Serif SC` 覆盖 3500 常用汉字、当前站内全部汉字和常用标点，不再依赖 iPad 是否安装宋体；中文 UI 仍按设计使用 `PingFang SC → Microsoft YaHei → Noto Sans CJK SC` 无衬线字体。字体为 Noto Serif SC 子集（SIL Open Font License 1.1），许可文件在 `source/fonts/`；常用字表来源见 `tools/data/README.md`。
 
 新增大量生僻字后，可重新生成子集：
 
 ```bash
 npx hexo generate
-python themes/folio/tools/build-cjk-font.py
+python themes/claudy/tools/build-cjk-font.py
 ```
 
 脚本需要 `fonttools`、`brotli`，以及本机可用的 `NotoSerifSC-VF.ttf`；默认读取 Windows 字体目录，也可用 `--font` 指定路径。
@@ -217,7 +217,7 @@ python themes/folio/tools/build-cjk-font.py
 ## 文件结构
 
 ```text
-themes/folio/
+themes/claudy/
   _config.yml
   layout/
     layout.ejs, index.ejs, post.ejs, page.ejs, about.ejs,

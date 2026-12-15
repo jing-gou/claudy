@@ -14,7 +14,7 @@ var socials = theme.socials || [];
         <div class="about__links text-links">
           <% socials.forEach(function(item, index) { %>
             <% if (index) { %><span class="sep" aria-hidden="true">·</span><% } %>
-            <a href="<%= url_for(item.url) %>" target="_blank" rel="noopener noreferrer"><%- folio_icon(item.icon || 'link', 15) %><span><%= item.name %></span></a>
+            <a href="<%= url_for(item.url) %>" target="_blank" rel="noopener noreferrer"><%- claudy_icon(item.icon || 'link', 15) %><span><%= item.name %></span></a>
           <% }); %>
         </div>
         <% } %>

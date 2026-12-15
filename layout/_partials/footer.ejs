@@ -12,7 +12,7 @@ var hasIcp = theme.footer.icp && theme.footer.icp.enable && theme.footer.icp.tex
     <div class="footer__links">
       <% socials.forEach(function(item, index) { %>
         <% if (index) { %><span class="sep" aria-hidden="true">·</span><% } %>
-        <a href="<%= url_for(item.url) %>" target="_blank" rel="noopener noreferrer"><%- folio_icon(item.icon || 'link', 13) %><span><%= item.name %></span></a>
+        <a href="<%= url_for(item.url) %>" target="_blank" rel="noopener noreferrer"><%- claudy_icon(item.icon || 'link', 13) %><span><%= item.name %></span></a>
       <% }); %>
       <% if (hasIcp) { %>
         <% if (socials.length) { %><span class="sep" aria-hidden="true">·</span><% } %>

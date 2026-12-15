@@ -13,7 +13,7 @@ var categories = page.categories || [];
       <% categories.forEach(function(category) { %>
       <a class="category-row" href="<%= url_for(category.path) %>">
         <span><%= category.name %></span>
-        <%- folio_icon('arrow-right', 18) %>
+        <%- claudy_icon('arrow-right', 18) %>
       </a>
       <% }); %>
     <% } %>

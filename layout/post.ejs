@@ -5,10 +5,10 @@ if (theme.post.toc !== false) {
   tocHtml = toc(page.content, { list_number: false, min_depth: 2, max_depth: theme.post.toc_depth || 3, class: 'toc' });
   hasToc = !!(tocHtml && tocHtml.indexOf('<li') !== -1);
 }
-var tags = folio_to_array(page.tags);
-var heroImage = folio_hero_image(page);
-var readingTime = folio_reading_time(page);
-var wordCount = folio_word_count(page);
+var tags = claudy_to_array(page.tags);
+var heroImage = claudy_hero_image(page);
+var readingTime = claudy_reading_time(page);
+var wordCount = claudy_word_count(page);
 var readingLabel = __('post.reading_time', readingTime);
 var wordsLabel = __('post.word_count', wordCount);
 %>
@@ -29,10 +29,10 @@ var wordsLabel = __('post.word_count', wordCount);
 
       <div class="post-hero__stats">
         <span class="post-hero__stat" title="<%= readingLabel %>">
-          <%- folio_icon('clock', 15) %><span class="sr-only"><%= readingLabel %></span><span aria-hidden="true"><%= readingTime %></span>
+          <%- claudy_icon('clock', 15) %><span class="sr-only"><%= readingLabel %></span><span aria-hidden="true"><%= readingTime %></span>
         </span>
         <span class="post-hero__stat" title="<%= wordsLabel %>">
-          <%- folio_icon('file-text', 15) %><span class="sr-only"><%= wordsLabel %></span><span aria-hidden="true"><%= wordCount %></span>
+          <%- claudy_icon('file-text', 15) %><span class="sr-only"><%= wordsLabel %></span><span aria-hidden="true"><%= wordCount %></span>
         </span>
       </div>
     </div>
@@ -41,7 +41,7 @@ var wordsLabel = __('post.word_count', wordCount);
   <% if (hasToc) { %>
   <div class="post__intro">
     <details class="toc-inline">
-      <summary><%= __('post.toc') %><%- folio_icon('chevron-down', 15) %></summary>
+      <summary><%= __('post.toc') %><%- claudy_icon('chevron-down', 15) %></summary>
       <div class="toc-inline__body"><%- tocHtml %><span class="toc__indicator" data-toc-indicator aria-hidden="true"></span></div>
     </details>
   </div>

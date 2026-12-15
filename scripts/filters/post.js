@@ -179,11 +179,11 @@ hexo.extend.filter.register('after_post_render', function(data) {
   const figures = [];
   let content = data.content.replace(/<figure class="highlight[\s\S]*?<\/figure>/gi, figure => {
     figures.push(figure);
-    return `\n@@FOLIO_HIGHLIGHT_${figures.length - 1}@@\n`;
+    return `\n@@CLAUDY_HIGHLIGHT_${figures.length - 1}@@\n`;
   });
 
   content = content.replace(/<table\b[\s\S]*?<\/table>/gi, table => `<div class="table-wrap">${table}</div>`);
-  content = content.replace(/@@FOLIO_HIGHLIGHT_(\d+)@@/g, (placeholder, index) => figures[Number(index)] || placeholder);
+  content = content.replace(/@@CLAUDY_HIGHLIGHT_(\d+)@@/g, (placeholder, index) => figures[Number(index)] || placeholder);
 
   data.content = content;
   return data;

@@ -20,7 +20,7 @@ function cleanText(html) {
     .trim();
 }
 
-hexo.extend.generator.register('folio_search_index', function(locals) {
+hexo.extend.generator.register('claudy_search_index', function(locals) {
   const theme = hexo.theme.config || {};
   const config = theme.search || {};
   if (config.enable === false) return;

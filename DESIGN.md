@@ -1,12 +1,12 @@
-# Folio Design Notes
+# Claudy Design Notes
 
 ## 1. Concept
 
-Folio 像一本安静的个人刊物：暖象牙纸、近黑墨字、陶土橙小方点、衬线标题。它借用 Claude 品牌参考里的温暖中性色、单一强调色和衬线气质，但重新设计成适合中文长文的博客。
+Claudy 像一本安静的个人刊物：暖象牙纸、近黑墨字、陶土橙小方点、衬线标题。它借用 Claude 品牌参考里的温暖中性色、单一强调色和衬线气质，但重新设计成适合中文长文的博客。
 
 这一版刻意去掉了内容卡片：不用背景块、圆角内容盒和阴影，只用发丝线、留白和字号层级。卡片只保留在真正需要边界的浮层里：搜索、移动端抽屉、图片灯箱。
 
-品牌标记：`SugarPub` 衬线字标 + 陶土小方点。favicon 是陶土色圆角方块里的象牙白 `S`。不使用 Claude 的火花、字标或 Anthropic 专有字体。
+品牌标记：`Claudy` 衬线字标 + 陶土小方点。favicon 是陶土色圆角方块里的象牙白 `C`。不使用 Claude 的火花、字标或 Anthropic 专有字体。
 
 ## 2. Color
 
@@ -60,12 +60,12 @@ Folio 像一本安静的个人刊物：暖象牙纸、近黑墨字、陶土橙�
 | Post title | Source Serif 4 | `clamp(34px, 4.7vw, 54px)` | 500 | 1.18 |
 | Page title | Source Serif 4 | `clamp(38px, 5vw, 56px)` | 500 | 1.14 |
 | Article h2 | Source Serif 4 | `clamp(26px, 3vw, 32px)` | 600 | 1.38 |
-| Article body | Source Serif 4 + Folio Serif SC | 17.5px | 400 | 1.9 |
+| Article body | Source Serif 4 + Claudy Serif SC | 17.5px | 400 | 1.9 |
 | List title | Source Serif 4 | 21px desktop / 18px mobile | 500 | 1.45 |
 | UI | Inter + CJK sans | 12–14px | 400/500 | 1.5 |
 | Code | JetBrains Mono | 13.5px | 400 | 1.65 |
 
-- Latin fonts are self-hosted variable WOFF2. Chinese uses the self-hosted `Folio Serif SC` subset (Noto Serif SC, 3500 common chars + current site characters), with the system Songti / Noto Serif CJK stack only as fallback for rare missing glyphs. UI labels use CJK sans by design.
+- Latin fonts are self-hosted variable WOFF2. Chinese uses the self-hosted `Claudy Serif SC` subset (Noto Serif SC, 3500 common chars + current site characters), with the system Songti / Noto Serif CJK stack only as fallback for rare missing glyphs. UI labels use CJK sans by design.
 - Headings use `text-wrap: balance`; paragraphs use `text-wrap: pretty`.
 - Article measure is 760px, about 68ch.
 - 标题字重 500，文章内 h2/h3 600，不用 700。
@@ -73,7 +73,7 @@ Folio 像一本安静的个人刊物：暖象牙纸、近黑墨字、陶土橙�
 ## 4. Layout
 
 - Global column: 1000px. Article column: 720px. About/page prose: 720px.
-- Header: 72px desktop / 64px mobile, solid paper, one bottom hairline, no blur. The `SugarPub` wordmark is followed by a square clay dot; the active nav item gets a 4px square clay dot aligned to the lower-right of its label text.
+- Header: 72px desktop / 64px mobile, solid paper, one bottom hairline, no blur. The `Claudy` wordmark is followed by a square clay dot; the active nav item gets a 4px square clay dot aligned to the lower-right of its label text.
 - Home: full-bleed masthead (latest post `banner_img` cover-cropped to the title height when present) → full-bleed warm lead band → article list → pagination. No sidebar, no card grid.
 - Article: 720px hero (16:9 desktop / 4:3 mobile) → title/date/reading stats overlay → prose → tags → previous/next. Fixed 180px TOC at ≥1280px with a 48px gap from the article; inline `<details>` below that.
 - Article page main area has an extremely faint 1px vertical stripe pattern, spaced 10px; it is not used on home, index pages, header or footer.

@@ -19,7 +19,7 @@ function themeConfig() {
   return hexo.theme.config || {};
 }
 
-hexo.extend.generator.register('folio_archive', function(locals) {
+hexo.extend.generator.register('claudy_archive', function(locals) {
   const theme = themeConfig();
   if (theme.archive && theme.archive.enable === false) return;
 
@@ -36,7 +36,7 @@ hexo.extend.generator.register('folio_archive', function(locals) {
   };
 });
 
-hexo.extend.generator.register('folio_categories', function(locals) {
+hexo.extend.generator.register('claudy_categories', function(locals) {
   const theme = themeConfig();
   if (theme.categories && theme.categories.enable === false) return;
 
@@ -71,7 +71,7 @@ hexo.extend.generator.register('folio_categories', function(locals) {
   return routes;
 });
 
-hexo.extend.generator.register('folio_tags', function(locals) {
+hexo.extend.generator.register('claudy_tags', function(locals) {
   const theme = themeConfig();
   if (theme.tags && theme.tags.enable === false) return;
 
@@ -88,7 +88,7 @@ hexo.extend.generator.register('folio_tags', function(locals) {
   };
 });
 
-hexo.extend.generator.register('folio_404', function() {
+hexo.extend.generator.register('claudy_404', function() {
   const theme = themeConfig();
   const config = theme.page404 || {};
   if (config.enable === false) return;

@@ -64,7 +64,7 @@ function resolveImageFile(page, raw) {
   return path.join(assetDir, clean.replace(/^\.?\//, ''));
 }
 
-hexo.extend.helper.register('folio_image_dimensions', function(page) {
+hexo.extend.helper.register('claudy_image_dimensions', function(page) {
   if (!page || !page.banner_img) return null;
   const filePath = resolveImageFile(page, page.banner_img);
   if (!filePath) return null;
@@ -74,11 +74,11 @@ hexo.extend.helper.register('folio_image_dimensions', function(page) {
     : null;
 });
 
-hexo.extend.helper.register('folio_to_array', function(collection) {
+hexo.extend.helper.register('claudy_to_array', function(collection) {
   return toArray(collection);
 });
 
-hexo.extend.helper.register('folio_excerpt', function(page, length) {
+hexo.extend.helper.register('claudy_excerpt', function(page, length) {
   const limit = typeof length === 'number' ? length : 120;
   let text = cleanText((page && (page.excerpt || page.description || page.content)) || '');
   if (limit > 0 && text.length > limit) {
@@ -87,27 +87,27 @@ hexo.extend.helper.register('folio_excerpt', function(page, length) {
   return text;
 });
 
-hexo.extend.helper.register('folio_og_image', function(page) {
+hexo.extend.helper.register('claudy_og_image', function(page) {
   if (!page) return '';
   return resolveAsset(page, page.og_img || page.cover || page.banner_img || '');
 });
 
-hexo.extend.helper.register('folio_hero_image', function(page) {
+hexo.extend.helper.register('claudy_hero_image', function(page) {
   if (!page) return '';
   return resolveAsset(page, page.banner_img || '');
 });
 
-hexo.extend.helper.register('folio_word_count', function(page) {
+hexo.extend.helper.register('claudy_word_count', function(page) {
   return wordCount(page);
 });
 
-hexo.extend.helper.register('folio_reading_time', function(page) {
+hexo.extend.helper.register('claudy_reading_time', function(page) {
   const theme = this.theme || {};
   const wpm = (theme.post && theme.post.words_per_minute) || 300;
   return Math.max(1, Math.ceil(wordCount(page) / wpm));
 });
 
-hexo.extend.helper.register('folio_nav_active', function(item) {
+hexo.extend.helper.register('claudy_nav_active', function(item) {
   const current = ((this.page && this.page.path) || '')
     .replace(/index\.html$/, '')
     .replace(/^\/+/, '');
@@ -119,7 +119,7 @@ hexo.extend.helper.register('folio_nav_active', function(item) {
   return current === target || current.startsWith(target + '/');
 });
 
-hexo.extend.helper.register('folio_top_tags', function(limit) {
+hexo.extend.helper.register('claudy_top_tags', function(limit) {
   const site = this.site || {};
   const count = typeof limit === 'number' ? limit : 6;
   return toArray(site.tags || [])
@@ -127,7 +127,7 @@ hexo.extend.helper.register('folio_top_tags', function(limit) {
     .slice(0, count);
 });
 
-hexo.extend.helper.register('folio_group_posts_by_year', function(collection) {
+hexo.extend.helper.register('claudy_group_posts_by_year', function(collection) {
   const posts = toArray(collection);
   const groups = new Map();
   posts.forEach(post => {
@@ -141,7 +141,7 @@ hexo.extend.helper.register('folio_group_posts_by_year', function(collection) {
     .sort((a, b) => Number(b.year) - Number(a.year));
 });
 
-hexo.extend.helper.register('folio_page_links', function(page, paginationDir) {
+hexo.extend.helper.register('claudy_page_links', function(page, paginationDir) {
   const current = Number(page.current) || 1;
   const total = Number(page.total) || 1;
   if (total <= 1) return [];
@@ -183,7 +183,7 @@ const UI_ICONS = {
   bilibili: '<path d="M6 5 4 3m14 2 2-2M5 6h14a3 3 0 0 1 3 3v7a3 3 0 0 1-3 3H5a3 3 0 0 1-3-3V9a3 3 0 0 1 3-3Z"/><path d="M8 11v2m8-2v2"/>'
 };
 
-hexo.extend.helper.register('folio_icon', function(name, size) {
+hexo.extend.helper.register('claudy_icon', function(name, size) {
   const inner = UI_ICONS[name];
   if (!inner) return '';
   const s = Number(size) || 20;
