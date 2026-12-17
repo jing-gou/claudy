@@ -5,10 +5,16 @@ var yearLabel = since < currentYear ? since + '–' + currentYear : String(curre
 var copyright = theme.footer.copyright || ('© ' + yearLabel + ' ' + (config.author || config.title));
 var socials = theme.socials || [];
 var hasIcp = theme.footer.icp && theme.footer.icp.enable && theme.footer.icp.text;
+var signature = theme.footer.signature;
 %>
 <footer class="site-footer">
   <div class="container footer__inner">
-    <p class="footer__copy"><%= copyright %></p>
+    <p class="footer__copy">
+      <span><%= copyright %></span>
+      <% if (signature) { %>
+      <span class="footer__signature" aria-hidden="true" style="--signature-url: url('<%= url_for(signature) %>');"></span>
+      <% } %>
+    </p>
     <div class="footer__links">
       <% socials.forEach(function(item, index) { %>
         <% if (index) { %><span class="sep" aria-hidden="true">·</span><% } %>

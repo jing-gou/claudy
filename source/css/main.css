@@ -2631,6 +2631,26 @@ a.page-btn:hover {
 
 .footer__copy {
   flex: 0 0 auto;
+  display: inline-flex;
+  align-items: center;
+}
+
+.footer__signature {
+  display: inline-block;
+  flex: 0 0 auto;
+  width: 76px;
+  height: 44px;
+  margin-left: 12px;
+  background-color: var(--clay);
+  opacity: 0.86;
+  -webkit-mask-image: var(--signature-url);
+  mask-image: var(--signature-url);
+  -webkit-mask-repeat: no-repeat;
+  mask-repeat: no-repeat;
+  -webkit-mask-position: center;
+  mask-position: center;
+  -webkit-mask-size: contain;
+  mask-size: contain;
 }
 
 .footer__links {

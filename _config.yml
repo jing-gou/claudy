@@ -3,7 +3,7 @@
 # Quiet paper-like editorial theme.
 #---------------------------
 
-version: 1.11.2
+version: 1.12.0
 
 # auto | light | dark
 scheme: auto
@@ -54,6 +54,7 @@ search:
 footer:
   since: 2026
   copyright: ""
+  signature: ""   # 页脚版权旁的签名图片，例如 /img/signature.svg
   icp:
     enable: false
     text: ""

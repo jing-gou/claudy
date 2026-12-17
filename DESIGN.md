@@ -79,7 +79,7 @@ Claudy 像一本安静的个人刊物：暖象牙纸、近黑墨字、陶土橙�
 - Article: 720px hero (16:9 desktop / 4:3 mobile) → title/date/reading stats overlay → prose → tags → previous/next. Fixed 180px TOC at ≥1280px with a 48px gap from the article; inline `<details>` below that.
 - Article page main area has an extremely faint 1px vertical stripe pattern, spaced 10px; it is not used on home, index pages, header or footer.
 - Index pages: year-grouped hairline lists that reuse the home preview rows; no cards.
-- Footer: one line copyright + icon + text social links.
+- Footer: one line copyright + optional handwritten signature (`footer.signature`) + icon + text social links.
 - Spacing scale: 4, 8, 12, 16, 24, 32, 48, 64, 96, 128.
 
 ## 5. Components
