@@ -2,7 +2,8 @@
 var currentYear = new Date().getFullYear();
 var since = theme.footer.since || currentYear;
 var yearLabel = since < currentYear ? since + '–' + currentYear : String(currentYear);
-var copyright = theme.footer.copyright || ('© ' + yearLabel + ' ' + (config.author || config.title));
+var copyrightSetting = theme.footer.copyright;
+var copyright = copyrightSetting === false ? '' : (copyrightSetting || ('© ' + yearLabel + ' ' + (config.author || config.title)));
 var socials = theme.socials || [];
 var hasIcp = theme.footer.icp && theme.footer.icp.enable && theme.footer.icp.text;
 var signature = theme.footer.signature;
@@ -10,7 +11,9 @@ var signature = theme.footer.signature;
 <footer class="site-footer">
   <div class="container footer__inner">
     <p class="footer__copy">
+      <% if (copyright) { %>
       <span><%= copyright %></span>
+      <% } %>
       <% if (signature) { %>
       <span class="footer__signature" aria-hidden="true" style="--signature-url: url('<%= url_for(signature) %>');"></span>
       <% } %>

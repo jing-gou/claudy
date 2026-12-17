@@ -3,7 +3,7 @@
 # Quiet paper-like editorial theme.
 #---------------------------
 
-version: 1.12.0
+version: 1.12.1
 
 # auto | light | dark
 scheme: auto
@@ -53,7 +53,7 @@ search:
 
 footer:
   since: 2026
-  copyright: ""
+  copyright: ""   # 留空自动生成；设为 false 隐藏版权文字
   signature: ""   # 页脚版权旁的签名图片，例如 /img/signature.svg
   icp:
     enable: false
