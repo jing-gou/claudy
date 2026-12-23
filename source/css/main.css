@@ -1969,8 +1969,10 @@ a.page-btn:hover {
   display: block;
   width: 100%;
   overflow: hidden;
-  transform-origin: center bottom;
-  transition: transform 0.32s var(--ease-out), box-shadow 0.32s var(--ease-out);
+  transform-origin: center center;
+  transition:
+    transform 0.45s cubic-bezier(0.34, 1.56, 0.64, 1),
+    box-shadow 0.45s var(--ease-out);
 }
 
 .image-single img {
@@ -2030,10 +2032,10 @@ a.page-btn:hover {
 .image-frame.is-caption-active,
 .prose .image-gallery__figure.is-caption-active {
   z-index: 2;
-  transform: translateY(-5px) scale(1.02);
+  transform: translateY(-4px) scale(1.07);
   box-shadow:
-    0 18px 30px -16px rgba(0, 0, 0, 0.5),
-    0 6px 12px -8px rgba(0, 0, 0, 0.24);
+    0 20px 34px -18px rgba(0, 0, 0, 0.42),
+    0 6px 14px -10px rgba(0, 0, 0, 0.18);
 }
 
 @media (max-width: 767px), (hover: none), (pointer: coarse) {
@@ -2078,8 +2080,10 @@ a.page-btn:hover {
   height: 100%;
   margin: 0;
   overflow: hidden;
-  transform-origin: center bottom;
-  transition: transform 0.32s var(--ease-out), box-shadow 0.32s var(--ease-out);
+  transform-origin: center center;
+  transition:
+    transform 0.45s cubic-bezier(0.34, 1.56, 0.64, 1),
+    box-shadow 0.45s var(--ease-out);
 }
 
 .image-gallery__item img {
@@ -3015,6 +3019,11 @@ a.page-btn:hover {
   .tag-list a::after,
   .search-recent__item > span::after {
     transition-duration: 0.38s !important;
+  }
+
+  .image-frame,
+  .prose .image-gallery__figure {
+    transition-duration: 0.45s !important;
   }
 }
 
