@@ -644,23 +644,25 @@ svg {
   position: absolute;
   inset: 0;
   background:
-    linear-gradient(90deg, rgba(20, 20, 19, 0.82) 0%, rgba(20, 20, 19, 0.52) 62%, rgba(20, 20, 19, 0.12) 100%),
-    linear-gradient(to top, rgba(20, 20, 19, 0.22), transparent 45%);
+    linear-gradient(90deg, rgba(20, 20, 19, 0.72) 0%, rgba(20, 20, 19, 0.42) 62%, rgba(20, 20, 19, 0.06) 100%),
+    linear-gradient(to top, rgba(20, 20, 19, 0.16), transparent 45%);
 }
 
 .home-hero--image .home-hero__inner {
-  padding: clamp(64px, 10vw, 120px) 0 clamp(64px, 13vw, 156px);
+  --hero-bottom: clamp(40px, 6vw, 64px);
+  --hero-gain: calc(clamp(64px, 13vw, 156px) - clamp(40px, 6vw, 64px));
+  padding: calc(clamp(64px, 10vw, 120px) + var(--hero-gain)) 0 var(--hero-bottom);
 }
 
 @media (max-width: 768px) {
   .home-hero--image .home-hero__inner {
-    padding-top: 56px;
+    padding-top: calc(56px + var(--hero-gain));
   }
 }
 
 @media (max-width: 560px) {
   .home-hero--image .home-hero__inner {
-    padding-top: 48px;
+    padding-top: calc(48px + var(--hero-gain));
   }
 }
 
