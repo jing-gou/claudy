@@ -896,7 +896,7 @@
       if (!ratioSum) ratioSum = 1;
 
       var idealHeight = (width - gap * (rowFigures.length - 1)) / ratioSum;
-      var rowHeight = Math.min(idealHeight, 320);
+      var rowHeight = idealHeight;
       var row = document.createElement('div');
       row.className = 'image-gallery__row';
 

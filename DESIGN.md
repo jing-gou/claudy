@@ -115,11 +115,11 @@ Consecutive image-only paragraphs are grouped at build time:
 - 5+ images: 3 columns on desktop
 - Mobile: 2 columns
 
-Images are placed into justified rows: every image in a row shares the same height while widths follow their original aspect ratios. The last row is centered instead of being stretched. Images are not cropped. Gaps are 10px, square corners, no borders or card background. Click opens the lightbox.
+Images are placed into justified rows: every row fills the full content width with no side gaps, every image in a row shares the same height while widths follow their original aspect ratios. Images are not cropped. Gaps are 10px, square corners, no borders or card background. Click opens the lightbox.
 
 ### Captions
 
-Article images are square-cornered and show no caption by default. On mouse or Apple Pencil hover, a black gradient rises from the bottom edge and the image's `alt` (falling back to `title`) appears in ivory at the lower-left, clamped to two lines. Single-image captions match the displayed image width, including centered portrait/square frames and inset floats; each gallery image has its own caption inside its justified item. The overlay ignores pointer events so the lightbox click still works. Finger taps keep captions hidden.
+Article images are square-cornered and show no caption by default on desktop. On mouse or Apple Pencil hover, the image lifts slightly, scales up with a bottom shadow, and a black gradient rises from the bottom edge while the image's `alt` (falling back to `title`) appears in ivory at the lower-left, clamped to two lines. Single-image captions match the displayed image width, including centered portrait/square frames and inset floats; each gallery image has its own caption inside its justified item. The overlay ignores pointer events so the lightbox click still works. On mobile and touch devices, captions are shown by default.
 
 ### Single images
 
