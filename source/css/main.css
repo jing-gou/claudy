@@ -649,7 +649,7 @@ svg {
 }
 
 .home-hero--image .home-hero__inner {
-  padding: clamp(64px, 10vw, 120px) 0 clamp(40px, 6vw, 64px);
+  padding: clamp(64px, 10vw, 120px) 0 clamp(64px, 13vw, 156px);
 }
 
 @media (max-width: 768px) {
@@ -1494,6 +1494,7 @@ a.page-btn:hover {
   text-wrap: pretty;
 }
 
+.prose h1,
 .prose h2,
 .prose h3,
 .prose h4,
@@ -1523,6 +1524,7 @@ a.page-btn:hover {
   }
 }
 
+.prose h1,
 .prose h2 {
   margin: 2.2em 0 0.75em;
   font-size: clamp(26px, 3vw, 32px);

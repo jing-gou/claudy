@@ -2,7 +2,7 @@
 var tocHtml = '';
 var hasToc = false;
 if (theme.post.toc !== false) {
-  tocHtml = toc(page.content, { list_number: false, min_depth: 2, max_depth: theme.post.toc_depth || 3, class: 'toc' });
+  tocHtml = toc(page.content, { list_number: false, min_depth: 1, max_depth: theme.post.toc_depth || 3, class: 'toc' });
   hasToc = !!(tocHtml && tocHtml.indexOf('<li') !== -1);
 }
 var tags = claudy_to_array(page.tags);
